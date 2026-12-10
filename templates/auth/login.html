@@ -1,189 +1,106 @@
 {% extends 'base_login.html' %}
 
-{% block title %}
-Login | System Madoc
+{% block title %}Ingresar | System Madoc{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 {% endblock %}
 
 {% block content %}
+<main class="madoc-login" id="madocLogin">
+    <div class="login-atmosphere" aria-hidden="true"></div>
 
-<div class="container">
+    <section class="power-stage" aria-label="Encendido del computador MADOC">
+        <div class="cpu-wrap" id="cpuWrap">
+            <div class="cpu-halo" aria-hidden="true"></div>
+            <img class="cpu-image" src="{{ url_for('static', filename='img/cpu_madoc.png') }}" alt="Torre de computador MADOC">
+            <span class="fan-glow fan-glow-one" aria-hidden="true"></span>
+            <span class="fan-glow fan-glow-two" aria-hidden="true"></span>
+            <button class="power-button" id="powerButton" type="button" aria-label="Encender computador">
+                <i class="bi bi-power" aria-hidden="true"></i>
+            </button>
+        </div>
+        <p class="power-hint" id="powerHint"><span class="hint-dot"></span> PRESIONA PARA ENCENDER</p>
+    </section>
 
-    <div class="row justify-content-center align-items-center"
-        style="min-height: 85vh;">
+    <section class="login-stage" id="loginStage" aria-hidden="true">
+        <div class="login-card">
+            <div class="brand-mark"><i class="bi bi-laptop"></i><i class="bi bi-wrench-adjustable"></i></div>
+            <div class="brand-name">MADOC</div>
+            <p class="welcome-text">Bienvenido</p>
 
-        <div class="col-md-5">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} login-alert">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
 
-            <div class="card bg-black border-secondary shadow-lg">
-
-                <div class="card-body p-5">
-
-                    <!-- ========================================= -->
-                    <!-- TITULO -->
-                    <!-- ========================================= -->
-
-                    <div class="text-center mb-4">
-
-                        <h1 class="fw-bold text-info">
-                            SYSTEM MADOC
-                        </h1>
-
-                        <p class="text-secondary">
-                            Sistema Administrativo Técnico
-                        </p>
-
-                    </div>
-
-                    <!-- ========================================= -->
-                    <!-- ALERTAS -->
-                    <!-- ========================================= -->
-
-                    {% with messages = get_flashed_messages(with_categories=true) %}
-
-                        {% if messages %}
-
-                            {% for category, message in messages %}
-
-                                <div class="alert alert-{{ category }}">
-
-                                    {{ message }}
-
-                                </div>
-
-                            {% endfor %}
-
-                        {% endif %}
-
-                    {% endwith %}
-
-                    <!-- ========================================= -->
-                    <!-- FORM LOGIN -->
-                    <!-- ========================================= -->
-
-                    <form method="POST">
-
-                        <!-- EMAIL -->
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Correo electrónico
-                            </label>
-
-                            <input type="email"
-                                name="correo"
-                                class="form-control bg-dark text-light border-secondary"
-                                placeholder="Ingrese su correo"
-                                required>
-
-                        </div>
-
-                        <!-- PASSWORD -->
-
-                        <div class="mb-4">
-
-                            <label class="form-label">
-                                Contraseña
-                            </label>
-
-                            <div class="input-group">
-
-                                <input type="password"
-                                    name="password"
-                                    id="password"
-                                    class="form-control bg-dark text-light border-secondary"
-                                    placeholder="Ingrese su contraseña"
-                                    required>
-
-                                <button type="button"
-                                    class="btn btn-outline-info"
-                                    onclick="togglePassword()">
-
-                                    <i class="bi bi-eye-fill"></i>
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                        <!-- RECORDAR CONTRASEÑA -->
-
-                        <div class="form-check mt-3">
-
-                            <input class="form-check-input"
-                                type="checkbox"
-                                name="remember"
-                                id="remember">
-
-                            <label class="form-check-label"
-                                for="remember">
-
-                                Recordarme
-
-                            </label>
-
-                        </div>
-
-                        <!-- BOTON -->
-
-                        <div class="d-grid">
-
-                            <button type="submit"
-                                class="btn btn-info fw-bold">
-
-                                Ingresar
-
-                            </button>
-
-                        </div>
-
-                    </form>
-
-                    <!-- ========================================= -->
-                    <!-- RECUPERAR PASSWORD -->
-                    <!-- ========================================= -->
-
-                    <div class="text-center mt-4">
-
-                        <a href="/auth/recuperar-password"
-                            class="text-decoration-none text-secondary">
-
-                            ¿Olvidó su contraseña?
-
-                        </a>
-
-                    </div>
-
+            <form method="POST" class="login-form" autocomplete="on">
+                <label class="visually-hidden" for="correo">Correo electrónico</label>
+                <div class="field-wrap">
+                    <i class="bi bi-person" aria-hidden="true"></i>
+                    <input type="email" name="correo" id="correo" placeholder="Correo electrónico" autocomplete="username" required>
                 </div>
 
-            </div>
+                <label class="visually-hidden" for="password">Contraseña</label>
+                <div class="field-wrap password-wrap">
+                    <i class="bi bi-lock" aria-hidden="true"></i>
+                    <input type="password" name="password" id="password" placeholder="Contraseña" autocomplete="current-password" required>
+                    <button type="button" class="password-toggle" id="passwordToggle" aria-label="Mostrar contraseña"><i class="bi bi-eye"></i></button>
+                </div>
 
+                <div class="remember-row">
+                    <input type="checkbox" name="remember" id="remember">
+                    <label for="remember">Recordarme</label>
+                </div>
+
+                <button type="submit" class="submit-button">INGRESAR</button>
+            </form>
+
+            <a class="forgot-link" href="{{ url_for('auth.recuperar_password') }}">¿Olvidó su contraseña?</a>
         </div>
-
-    </div>
-
-</div>
+    </section>
+</main>
 
 <script>
+(() => {
+    const root = document.getElementById('madocLogin');
+    const powerButton = document.getElementById('powerButton');
+    const loginStage = document.getElementById('loginStage');
+    const hint = document.getElementById('powerHint');
+    const password = document.getElementById('password');
+    const passwordToggle = document.getElementById('passwordToggle');
+    let booting = false;
 
-function togglePassword() {
-
-    const input = document.getElementById(
-        'password'
-    );
-
-    if (input.type === 'password') {
-
-        input.type = 'text';
-
-    } else {
-
-        input.type = 'password';
-
+    function powerOn() {
+        if (booting || root.classList.contains('is-on')) return;
+        booting = true;
+        powerButton.disabled = true;
+        hint.textContent = 'INICIANDO SISTEMA MADOC...';
+        root.classList.add('is-booting');
+        window.setTimeout(() => {
+            root.classList.add('is-on');
+            loginStage.setAttribute('aria-hidden', 'false');
+            hint.textContent = 'SISTEMA LISTO';
+            booting = false;
+            powerButton.disabled = false;
+            window.setTimeout(() => document.getElementById('correo')?.focus(), 450);
+        }, 1850);
     }
 
-}
+    powerButton.addEventListener('click', powerOn);
+    passwordToggle.addEventListener('click', () => {
+        const visible = password.type === 'password';
+        password.type = visible ? 'text' : 'password';
+        passwordToggle.innerHTML = visible ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+        passwordToggle.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    });
 
+    // Si Flask devuelve un mensaje (por ejemplo, credenciales incorrectas),
+    // el equipo arranca automáticamente para mostrar el formulario y la alerta.
+    if (document.querySelector('.login-alert')) powerOn();
+})();
 </script>
-
 {% endblock %}
