@@ -11,32 +11,26 @@
     <div class="login-noise" aria-hidden="true"></div>
 
     <section class="power-stage" aria-label="Computador de escritorio MADOC">
-        <div class="stage-kicker"><span class="kicker-line"></span> SYSTEM MADOC <span class="kicker-status">POWER UNIT 01</span></div>
-
         <div class="cpu-scene">
             <div class="cpu-shadow" aria-hidden="true"></div>
             <div class="light-spill" aria-hidden="true"></div>
             <div class="cpu-object" role="group" aria-labelledby="cpuTitle" aria-describedby="cpuDesc">
                 <span class="sr-only" id="cpuTitle">Torre de computador MADOC</span>
-                <span class="sr-only" id="cpuDesc">Gabinete negro de aluminio con panel de vidrio, componentes internos y ventiladores. Pulsa el botón físico frontal para encender.</span>
+                <span class="sr-only" id="cpuDesc">Gabinete de aluminio con panel de vidrio y ventiladores visibles.</span>
                 <div class="tower-body">
                     <div class="tower-back" aria-hidden="true"><span class="rear-grill"></span><span class="rear-slots"></span></div>
-                    <div class="tower-side" aria-hidden="true">
+                    <div class="tower-side">
                         <div class="case-interior">
-                            <div class="motherboard"><span class="board-chip"></span><span class="board-trace trace-one"></span><span class="board-trace trace-two"></span><span class="ram-stick ram-one"></span><span class="ram-stick ram-two"></span></div>
-                            <div class="cooler-pipes"><i></i><i></i><i></i></div>
                             <div class="case-fan fan-one"><span class="fan-blades"></span><span class="fan-hub"></span></div>
                             <div class="case-fan fan-two"><span class="fan-blades"></span><span class="fan-hub"></span></div>
                             <div class="case-fan fan-three"><span class="fan-blades"></span><span class="fan-hub"></span></div>
-                            <div class="graphics-card"><span>GEFORCE</span><i></i><i></i></div>
-                            <div class="power-supply"><span>MADOC / 850W</span></div>
                         </div>
                         <span class="glass-reflection"></span><span class="glass-screw screw-a"></span><span class="glass-screw screw-b"></span><span class="glass-screw screw-c"></span><span class="glass-screw screw-d"></span>
+                        <button class="power-button" id="powerButton" type="button" aria-label="Encender computador System Madoc"><span class="power-button-ring" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M5.64 5.64a9 9 0 1 0 12.72 0"/></svg></button>
                     </div>
                     <div class="tower-front">
                         <span class="front-inset"></span><span class="front-vent vent-a"></span><span class="front-vent vent-b"></span><span class="front-vent vent-c"></span>
                         <span class="status-led" aria-hidden="true"></span>
-                        <button class="power-button" id="powerButton" type="button" aria-label="Encender computador MADOC"><span class="power-button-ring" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M5.64 5.64a9 9 0 1 0 12.72 0"/></svg></button>
                     </div>
                     <div class="tower-top" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                     <div class="tower-base" aria-hidden="true"><i></i><i></i></div>
@@ -44,19 +38,14 @@
             </div>
         </div>
 
-        <div class="power-copy">
-            <span class="power-indicator" aria-hidden="true"></span>
-            <span id="powerHint">PULSA EL BOTÓN PARA ENCENDER</span>
-        </div>
-        <div class="stage-footnote"><span>HARDWARE</span><span class="footnote-divider"></span><span>REPAIR MANAGEMENT SYSTEM</span></div>
+        <span class="sr-only" id="powerHint" aria-live="polite">Pulsa el botón para encender.</span>
     </section>
 
     <section class="login-stage" id="loginStage" aria-hidden="true" inert>
         <div class="login-card">
             <div class="card-topline"><span class="card-led"></span> ACCESO AL SISTEMA <span class="card-version">MADOC / 01</span></div>
             <div class="brand-lockup">
-                <div class="brand-symbol" aria-hidden="true"><span class="brand-symbol-core"></span><span class="brand-symbol-orbit"></span></div>
-                <div class="brand-name">MADOC</div>
+                <img class="brand-logo" src="{{ url_for('static', filename='img/logo2.png') }}" alt="System Madoc">
                 <p class="welcome-text">Bienvenido de nuevo</p>
                 <p class="welcome-subtext">Ingresa tus credenciales para continuar.</p>
             </div>
