@@ -1,55 +1,97 @@
-
 (() => {
     'use strict';
 
     const root = document.getElementById('madocLogin');
     if (!root) return;
 
-    const powerButton = document.getElementById('powerButton');
+    // Hay dos botones de encendido (lateral de vidrio y frente): los dos hacen lo mismo.
+    const powerButtons = root.querySelectorAll('.power-button');
     const loginStage = document.getElementById('loginStage');
     const hint = document.getElementById('powerHint');
     const password = document.getElementById('password');
     const passwordToggle = document.getElementById('passwordToggle');
     const email = document.getElementById('correo');
-    const bootDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 2100;
+    const dust = document.getElementById('lightDust');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bootDuration = reduceMotion ? 250 : 2100;
 
     let booting = false;
     let poweredOn = false;
+    let bootTimer = null;
+    let focusTimer = null;
 
+    /* ---------- Polvo flotando dentro del haz de luz ---------- */
+    if (dust && !reduceMotion) {
+        for (let i = 0; i < 34; i++) {
+            const speck = document.createElement('i');
+            const size = 1.5 + Math.random() * 2.5;
+            speck.style.left = (Math.random() * 100) + '%';
+            speck.style.top = (10 + Math.random() * 85) + '%';
+            speck.style.width = speck.style.height = size + 'px';
+            speck.style.animationDuration = (6 + Math.random() * 8) + 's';
+            speck.style.animationDelay = (-Math.random() * 12) + 's';
+            dust.appendChild(speck);
+        }
+    }
+
+    function setButtonsState(label, pressed) {
+        powerButtons.forEach((btn) => {
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('aria-pressed', String(pressed));
+        });
+    }
+
+    /* ---------- Encender ---------- */
     function powerOn() {
         if (booting || poweredOn) return;
 
         booting = true;
-        powerButton.disabled = true;
-        powerButton.setAttribute('aria-label', 'Iniciando computador MADOC');
-        root.classList.add('is-booting');
+        root.classList.add('was-touched', 'is-booting');
+        setButtonsState('Iniciando computador MADOC', true);
         hint.textContent = 'INICIANDO SISTEMA MADOC';
 
-        window.setTimeout(() => {
+        bootTimer = window.setTimeout(() => {
             root.classList.remove('is-booting');
             root.classList.add('is-on');
             loginStage.setAttribute('aria-hidden', 'false');
             loginStage.inert = false;
             hint.textContent = 'SISTEMA LISTO';
-            powerButton.setAttribute('aria-label', 'Computador encendido');
+            setButtonsState('Apagar computador MADOC', true);
             booting = false;
             poweredOn = true;
 
-            window.setTimeout(() => {
+            focusTimer = window.setTimeout(() => {
                 if (email) email.focus({ preventScroll: true });
             }, 550);
         }, bootDuration);
     }
 
-    powerButton.addEventListener('click', powerOn);
+    /* ---------- Apagar (como volver a jalar el cordón de la lámpara) ---------- */
+    function powerOff() {
+        if (!poweredOn) return;
 
-    powerButton.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            powerOn();
+        window.clearTimeout(focusTimer);
+        root.classList.remove('is-on');
+        loginStage.setAttribute('aria-hidden', 'true');
+        loginStage.inert = true;
+        if (document.activeElement && loginStage.contains(document.activeElement)) {
+            document.activeElement.blur();
         }
-    });
+        hint.textContent = 'SISTEMA APAGADO';
+        setButtonsState('Encender computador System Madoc', false);
+        poweredOn = false;
+    }
 
+    function togglePower() {
+        if (booting) return;           // ignorar clicks mientras arranca
+        if (poweredOn) powerOff();
+        else powerOn();
+    }
+
+    // Los <button> ya responden a Enter y Espacio, no hace falta un keydown propio.
+    powerButtons.forEach((btn) => btn.addEventListener('click', togglePower));
+
+    /* ---------- Mostrar / ocultar contraseña ---------- */
     if (passwordToggle && password) {
         passwordToggle.addEventListener('click', () => {
             const show = password.type === 'password';
