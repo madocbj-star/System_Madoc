@@ -131,3 +131,132 @@ body { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .madoc-login *, .madoc-login *::before, .madoc-login *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Gabinete MADOC construido en capas CSS 3D, sin imagen de fondo. */
+.madoc-login {
+    background: linear-gradient(112deg, #04080e 0%, #08121d 55%, #050a11 100%);
+}
+.login-noise { display: none; }
+.power-stage { width: 100%; }
+.cpu-scene {
+    width: min(100%, 570px);
+    aspect-ratio: 600 / 620;
+    display: grid;
+    place-items: center;
+    perspective: 1250px;
+    perspective-origin: 52% 48%;
+}
+.cpu-shadow {
+    left: 15%; right: 4%; bottom: 7%; height: 9%;
+    border-radius: 50%; background: #010306; filter: blur(20px);
+}
+.light-spill {
+    position: absolute; z-index: -2; left: 2%; top: 15%; width: 85%; height: 76%;
+    clip-path: polygon(51% 43%, 100% 0, 100% 100%, 45% 58%);
+    background: linear-gradient(110deg, transparent 8%, rgba(0, 181, 221, .08) 42%, rgba(0, 198, 233, .2) 78%, transparent 100%);
+    opacity: 0; transform: translateX(-10px) skewY(-5deg); transform-origin: 75% 50%;
+    transition: opacity 1.2s ease, transform 1.4s ease;
+}
+.cpu-object {
+    position: relative; z-index: 1; width: min(64%, 335px); height: min(80%, 505px);
+    min-height: 370px; transform-style: preserve-3d; transform: rotateY(-22deg) rotateX(2deg);
+    transition: transform 1.2s ease, filter 1.2s ease;
+}
+.cpu-object .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.tower-body {
+    position: absolute; inset: 0; transform-style: preserve-3d;
+    transform: translateZ(-47px);
+}
+.tower-side, .tower-front, .tower-back, .tower-top, .tower-base {
+    position: absolute; overflow: hidden; border: 1px solid rgba(151,175,194,.35);
+    background-color: #080e15;
+}
+.tower-side {
+    inset: 0; width: 100%; height: 100%; transform: translateZ(47px);
+    border-radius: 8px 4px 5px 8px;
+    background: linear-gradient(135deg,#283746 0%,#101a25 12%,#050b12 72%,#111c27 100%);
+    box-shadow: inset 0 0 0 8px #101923, inset 0 0 0 10px #455565, inset 0 0 0 13px #060b11;
+}
+.case-interior {
+    position: absolute; inset: 17px 17px 18px 17px; overflow: hidden;
+    border: 1px solid #334656; border-radius: 3px;
+    background: linear-gradient(145deg,#101e2a 0%,#07101a 48%,#0b1520 100%);
+    box-shadow: inset 0 8px 20px #02060a, inset 0 -18px 22px rgba(0,0,0,.56);
+}
+.motherboard {
+    position: absolute; top: 8%; right: 7%; width: 43%; height: 67%;
+    border: 1px solid #334a5a; border-radius: 3px;
+    background: linear-gradient(105deg,#111d28,#1c2a36 48%,#0a141e);
+    box-shadow: inset 0 0 0 5px rgba(3,8,13,.35);
+}
+.board-chip { position:absolute; left:24%; top:23%; width:38%; aspect-ratio:1; border:4px solid #526473; background:linear-gradient(135deg,#1b2d3b,#08111a); box-shadow:0 0 0 3px #111b25; }
+.board-trace { position:absolute; left:10%; width:78%; height:1px; background:#3d596b; opacity:.65; }
+.trace-one { top:68%; }.trace-two { top:76%; }
+.ram-stick { position:absolute; top:14%; height:42%; width:7%; border:1px solid #617888; border-radius:2px; background:linear-gradient(90deg,#131f2a,#405563,#101923); }
+.ram-one { right:12%; }.ram-two { right:22%; }
+.cooler-pipes { position:absolute; z-index:2; right:27%; top:10%; width:24%; height:25%; border:3px solid #647482; border-bottom:0; border-radius:42% 42% 0 0; opacity:.76; }
+.cooler-pipes i { position:absolute; top:15%; width:2px; height:85%; background:#81919c; }.cooler-pipes i:nth-child(1){left:22%}.cooler-pipes i:nth-child(2){left:48%}.cooler-pipes i:nth-child(3){left:74%}
+.case-fan {
+    position:absolute; z-index:3; left:8%; width:35%; aspect-ratio:1; border:5px solid #263744; border-radius:50%;
+    background:radial-gradient(circle,#071019 0 12%,#253746 13% 19%,#101b26 20% 67%,#061019 69% 75%,#526473 77% 80%,#101821 82%);
+    box-shadow:inset 0 0 0 2px #080e15, 0 0 0 2px #03070b;
+}
+.fan-one { top:7%; }.fan-two { top:34%; }.fan-three { top:61%; }
+.fan-blades {
+    position:absolute; inset:12%; border-radius:50%;
+    background:conic-gradient(from 12deg,transparent 0 7deg,#344a59 8deg 31deg,transparent 32deg 60deg,#344a59 61deg 84deg,transparent 85deg 120deg,#344a59 121deg 144deg,transparent 145deg 180deg,#344a59 181deg 204deg,transparent 205deg 240deg,#344a59 241deg 264deg,transparent 265deg 300deg,#344a59 301deg 324deg,transparent 325deg);
+    filter:drop-shadow(0 1px 1px #9eabb2); transform-origin:center;
+}
+.fan-hub { position:absolute; z-index:1; inset:41%; border:2px solid #728391; border-radius:50%; background:radial-gradient(circle at 35% 30%,#8696a0,#263743 48%,#101820 75%); }
+.graphics-card {
+    position:absolute; z-index:4; left:39%; top:48%; width:53%; height:17%; padding:9% 0 0 9%;
+    border:2px solid #475b69; border-left:6px solid #111b25; border-radius:4px;
+    background:linear-gradient(180deg,#293945,#0b131b 44%,#1c2b36); color:#9eabb4;
+    font:700 clamp(6px,.65vw,9px)/1 sans-serif; letter-spacing:.11em; box-shadow:0 5px 9px #020609;
+}
+.graphics-card i { position:absolute; bottom:17%; width:11%; height:5%; background:#6e8290; border-radius:3px; }.graphics-card i:nth-of-type(1){left:64%}.graphics-card i:nth-of-type(2){left:79%}
+.power-supply {
+    position:absolute; right:5%; bottom:4%; width:40%; height:16%; padding:4% 3%;
+    border:1px solid #495b67; border-radius:3px; background:repeating-linear-gradient(0deg,#111b24 0 4px,#1c2933 5px 6px);
+    color:#718392; font:700 7px/1 sans-serif; letter-spacing:.12em;
+}
+.glass-reflection { position:absolute; inset:0; pointer-events:none; background:linear-gradient(118deg,rgba(228,243,250,.12),transparent 16% 74%,rgba(117,173,199,.04)); }
+.glass-screw { position:absolute; z-index:4; width:7px; height:7px; border:1px solid #8d9ba4; border-radius:50%; background:radial-gradient(circle at 35% 30%,#b6c0c6,#303b43 70%); box-shadow:0 0 0 2px #111a22; }
+.screw-a{left:9px;top:9px}.screw-b{right:9px;top:9px}.screw-c{left:9px;bottom:9px}.screw-d{right:9px;bottom:9px}
+.tower-front {
+    left:100%; top:0; width:96px; height:100%; transform-origin:left center; transform:rotateY(90deg);
+    border-radius:0 7px 6px 0; background:linear-gradient(90deg,#202d38,#0b121a 22%,#17232d 55%,#060b11);
+    box-shadow:inset 0 0 0 7px rgba(2,6,10,.4),inset 4px 0 8px rgba(255,255,255,.07);
+}
+.front-inset { position:absolute; inset:14px 14px 14px 12px; border:1px solid #263744; border-radius:4px; background:linear-gradient(90deg,#070c12,#111a22 55%,#070c12); }
+.front-vent { position:absolute; left:34%; width:34%; height:1px; background:#52626d; box-shadow:0 1px #060a0e; opacity:.78; }.vent-a{top:20%}.vent-b{top:22%}.vent-c{top:24%}
+.status-led { position:absolute; left:50%; top:9%; width:5px; height:5px; border-radius:50%; background:#24434e; border:1px solid #71818a; transform:translateX(-50%); transition:background .5s,box-shadow .5s; }
+.power-button {
+    position:absolute; z-index:5; left:50%; top:13%; width:32px; height:32px; padding:0; border-radius:50%;
+    display:grid; place-items:center; color:#b5c5d0; background:linear-gradient(145deg,#293743,#090e14 70%);
+    border:2px solid #71818b; box-shadow:inset 0 2px 4px rgba(255,255,255,.22),inset 0 -4px 6px #020407,0 3px 5px #020407;
+    cursor:pointer; transform:translateX(-50%); transition:color .3s,border-color .3s,box-shadow .3s;
+}
+.power-button::before { content:none; }
+.power-button svg { position:relative; z-index:1; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; }
+.power-button-ring { position:absolute; inset:-6px; border:1px solid transparent; border-radius:50%; transition:border-color .4s,box-shadow .4s; }
+.tower-back { inset:0; transform:translateZ(-47px) rotateY(180deg); background:linear-gradient(90deg,#060a0f,#131d26); }
+.rear-grill { position:absolute; inset:8% 12%; border:1px solid #273743; background:repeating-linear-gradient(0deg,transparent 0 5px,#344652 6px,#080e14 8px); }
+.rear-slots { position:absolute; right:8%; bottom:12%; width:12%; height:30%; border:1px solid #53626d; background:repeating-linear-gradient(0deg,#34414a 0 4px,#070b10 5px 8px); }
+.tower-top { left:0; top:-47px; width:100%; height:94px; transform-origin:center bottom; transform:rotateX(90deg); border-radius:7px 7px 0 0; background:linear-gradient(90deg,#26333e,#0c131b 22%,#19242d 60%,#080d13); }
+.tower-top span { position:absolute; right:12%; width:23%; height:2px; background:#03070b; border-top:1px solid #354550; }.tower-top span:nth-child(1){top:24%}.tower-top span:nth-child(2){top:31%}.tower-top span:nth-child(3){top:38%}.tower-top span:nth-child(4){top:45%}
+.tower-base { left:-5%; bottom:-10px; width:110%; height:18px; overflow:visible; border-radius:3px; transform:translateZ(8px); background:linear-gradient(180deg,#283641,#060a0e 75%); box-shadow:0 7px 9px #020407; }
+.tower-base i { position:absolute; bottom:-6px; width:17%; height:7px; border-radius:0 0 3px 3px; background:#111a22; }.tower-base i:first-child{left:12%}.tower-base i:last-child{right:12%}
+.madoc-login.is-booting .light-spill, .madoc-login.is-on .light-spill { opacity:1; transform:translateX(0) skewY(-5deg); }
+.madoc-login.is-booting .case-fan .fan-blades, .madoc-login.is-on .case-fan .fan-blades { animation:fanRotate 1.05s linear infinite; }
+.madoc-login.is-booting .case-fan, .madoc-login.is-on .case-fan { border-color:#30b9ce; box-shadow:inset 0 0 0 2px #061018,0 0 0 2px #03070b,0 0 9px rgba(0,208,242,.32); }
+.madoc-login.is-booting .fan-hub, .madoc-login.is-on .fan-hub { border-color:#62eaff; background:radial-gradient(circle at 35% 30%,#c5f9ff,#177d91 50%,#10242d 78%); }
+.madoc-login.is-booting .status-led, .madoc-login.is-on .status-led { background:#34e8ff; box-shadow:0 0 7px #00d8f5; }
+.madoc-login.is-booting .power-button, .madoc-login.is-on .power-button { color:#83f2ff; border-color:#54d9e9; box-shadow:inset 0 2px 4px rgba(255,255,255,.27),inset 0 -4px 6px #020407,0 0 12px rgba(0,216,245,.45); }
+.madoc-login.is-booting .power-button-ring, .madoc-login.is-on .power-button-ring { border-color:rgba(0,216,245,.55); box-shadow:0 0 12px rgba(0,216,245,.28); }
+.madoc-login.is-on .power-copy { color:#69d9e9; }
+.madoc-login.is-on .power-indicator { background:#41edff; box-shadow:0 0 10px #00d8f5,0 0 0 4px rgba(0,216,245,.12); }
+@keyframes fanRotate { to { transform:rotate(360deg); } }
+@media (max-width:1050px) { .cpu-scene { width:min(100%,520px); }.cpu-object { width:min(68%,330px); height:min(82%,500px); } }
+@media (max-width:760px) { .cpu-scene { width:min(86vw,410px); }.cpu-object { width:min(62%,285px); height:min(78%,440px); min-height:340px; }.tower-front { width:82px; }.tower-side { border-radius:7px 3px 4px 7px; }.light-spill { left:-4%; width:100%; } }
+@media (max-width:420px) { .cpu-scene { width:min(92vw,370px); }.cpu-object { width:63%; height:76%; min-height:320px; }.tower-front { width:70px; }.power-button { width:27px;height:27px; }.case-interior { inset:14px; } }

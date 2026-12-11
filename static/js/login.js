@@ -11,6 +11,7 @@
     const password = document.getElementById('password');
     const passwordToggle = document.getElementById('passwordToggle');
     const email = document.getElementById('correo');
+    const bootDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 2100;
 
     let booting = false;
     let poweredOn = false;
@@ -37,7 +38,7 @@
             window.setTimeout(() => {
                 if (email) email.focus({ preventScroll: true });
             }, 550);
-        }, 2100);
+        }, bootDuration);
     }
 
     powerButton.addEventListener('click', powerOn);
